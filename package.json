@@ -1,0 +1,30 @@
+{
+  "name": "erpbackend",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Sanjeev Yadav",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.8.0",
+    "cors": "^2.8.5",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "fs": "^0.0.1-security",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.2",
+    "multer": "^2.0.2",
+    "multer-storage-cloudinary": "^4.0.0",
+    "node-nlp": "^5.0.0-alpha.5",
+    "nodemon": "^3.1.10",
+    "path": "^0.12.7",
+    "stripe": "^20.0.0"
+  }
+}

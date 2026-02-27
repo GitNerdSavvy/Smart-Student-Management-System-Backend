@@ -1,0 +1,435 @@
+{
+  "settings": {
+    "languages": [
+      "en"
+    ],
+    "forceNER": true,
+    "tag": "nlp",
+    "threshold": 0.5,
+    "autoLoad": true,
+    "autoSave": true,
+    "modelFileName": "model.nlp",
+    "executeActionsBeforeAnswers": false,
+    "calculateSentiment": true
+  },
+  "nluManager": {
+    "settings": {
+      "tag": "nlu-manager"
+    },
+    "locales": [
+      "en"
+    ],
+    "languageNames": {},
+    "domainManagers": {
+      "en": {
+        "settings": {
+          "locale": "en",
+          "trainByDomain": false,
+          "tag": "domain-manager-en",
+          "nluByDomain": {
+            "default": {
+              "className": "NeuralNlu",
+              "settings": {}
+            }
+          },
+          "useStemDict": true
+        },
+        "stemDict": {
+          "grade,me,my,show": {
+            "intent": "get.grades",
+            "domain": "default"
+          },
+          "are,mark,my,what": {
+            "intent": "get.grades",
+            "domain": "default"
+          },
+          "did,i,pass": {
+            "intent": "get.grades",
+            "domain": "default"
+          },
+          "attend,my,show": {
+            "intent": "get.attendance",
+            "domain": "default"
+          },
+          "attend,is,my,what": {
+            "intent": "get.attendance",
+            "domain": "default"
+          },
+          "class,did,how,i,mani,miss": {
+            "intent": "get.attendance",
+            "domain": "default"
+          },
+          "hello": {
+            "intent": "greetings.hello",
+            "domain": "default"
+          },
+          "hi": {
+            "intent": "greetings.hello",
+            "domain": "default"
+          }
+        },
+        "intentDict": {
+          "get.grades": "default",
+          "get.attendance": "default",
+          "greetings.hello": "default"
+        },
+        "sentences": [
+          {
+            "domain": "default",
+            "utterance": "show me my grades",
+            "intent": "get.grades"
+          },
+          {
+            "domain": "default",
+            "utterance": "what are my marks",
+            "intent": "get.grades"
+          },
+          {
+            "domain": "default",
+            "utterance": "did I pass?",
+            "intent": "get.grades"
+          },
+          {
+            "domain": "default",
+            "utterance": "show my attendance",
+            "intent": "get.attendance"
+          },
+          {
+            "domain": "default",
+            "utterance": "what is my attendance",
+            "intent": "get.attendance"
+          },
+          {
+            "domain": "default",
+            "utterance": "how many classes did I miss",
+            "intent": "get.attendance"
+          },
+          {
+            "domain": "default",
+            "utterance": "hello",
+            "intent": "greetings.hello"
+          },
+          {
+            "domain": "default",
+            "utterance": "hi",
+            "intent": "greetings.hello"
+          }
+        ],
+        "domains": {
+          "master_domain": {
+            "settings": {
+              "locale": "en",
+              "tag": "nlu-en",
+              "keepStopwords": true,
+              "nonefeatureValue": 1,
+              "nonedeltaMultiplier": 1.2,
+              "spellCheck": false,
+              "spellCheckDistance": 1,
+              "filterZeros": true,
+              "log": true
+            },
+            "features": {
+              "show": 1,
+              "me": 1,
+              "my": 1,
+              "grade": 1,
+              "what": 1,
+              "are": 1,
+              "mark": 1,
+              "did": 1,
+              "i": 1,
+              "pass": 1,
+              "attend": 1,
+              "is": 1,
+              "how": 1,
+              "mani": 1,
+              "class": 1,
+              "miss": 1,
+              "hello": 1,
+              "hi": 1
+            },
+            "intents": {
+              "get.grades": 1,
+              "get.attendance": 1,
+              "greetings.hello": 1
+            },
+            "intentFeatures": {
+              "get.grades": {
+                "show": 1,
+                "me": 1,
+                "my": 1,
+                "grade": 1,
+                "what": 1,
+                "are": 1,
+                "mark": 1,
+                "did": 1,
+                "i": 1,
+                "pass": 1
+              },
+              "get.attendance": {
+                "show": 1,
+                "my": 1,
+                "attend": 1,
+                "what": 1,
+                "is": 1,
+                "how": 1,
+                "mani": 1,
+                "class": 1,
+                "did": 1,
+                "i": 1,
+                "miss": 1
+              },
+              "greetings.hello": {
+                "hello": 1,
+                "hi": 1
+              }
+            },
+            "featuresToIntent": {
+              "show": [
+                "get.grades",
+                "get.attendance"
+              ],
+              "me": [
+                "get.grades"
+              ],
+              "my": [
+                "get.grades",
+                "get.attendance"
+              ],
+              "grade": [
+                "get.grades"
+              ],
+              "what": [
+                "get.grades",
+                "get.attendance"
+              ],
+              "are": [
+                "get.grades"
+              ],
+              "mark": [
+                "get.grades"
+              ],
+              "did": [
+                "get.grades",
+                "get.attendance"
+              ],
+              "i": [
+                "get.grades",
+                "get.attendance"
+              ],
+              "pass": [
+                "get.grades"
+              ],
+              "attend": [
+                "get.attendance"
+              ],
+              "is": [
+                "get.attendance"
+              ],
+              "how": [
+                "get.attendance"
+              ],
+              "mani": [
+                "get.attendance"
+              ],
+              "class": [
+                "get.attendance"
+              ],
+              "miss": [
+                "get.attendance"
+              ],
+              "hello": [
+                "greetings.hello"
+              ],
+              "hi": [
+                "greetings.hello"
+              ]
+            },
+            "neuralNetwork": {
+              "settings": {
+                "locale": "en",
+                "tag": "nlu-en",
+                "keepStopwords": true,
+                "nonefeatureValue": 1,
+                "nonedeltaMultiplier": 1.2,
+                "spellCheck": false,
+                "spellCheckDistance": 1,
+                "filterZeros": true,
+                "log": true
+              },
+              "features": [
+                "show",
+                "me",
+                "my",
+                "grade",
+                "what",
+                "are",
+                "mark",
+                "did",
+                "i",
+                "pass",
+                "attend",
+                "is",
+                "how",
+                "mani",
+                "class",
+                "miss",
+                "hello",
+                "hi"
+              ],
+              "intents": [
+                "get.grades",
+                "get.attendance",
+                "greetings.hello"
+              ],
+              "perceptrons": [
+                [
+                  0.9485309720039368,
+                  4.393362045288086,
+                  2.891242265701294,
+                  4.393362045288086,
+                  1.9412572383880615,
+                  3.9112167358398438,
+                  3.9112167358398438,
+                  3.495986223220825,
+                  3.495986223220825,
+                  5.645162582397461,
+                  -5.416213512420654,
+                  -1.9354461431503296,
+                  -2.151560068130493,
+                  -2.151560068130493,
+                  -2.151560068130493,
+                  -2.151560068130493,
+                  -1.579487681388855,
+                  -1.5661250352859497,
+                  1.6153023730100176
+                ],
+                [
+                  2.453453540802002,
+                  -2.9796152114868164,
+                  2.7718899250030518,
+                  -2.9796152114868164,
+                  0.31722044944763184,
+                  -2.160780668258667,
+                  -2.160780668258667,
+                  0.7134135961532593,
+                  0.7134135961532593,
+                  -2.2826085090637207,
+                  7.937784671783447,
+                  2.491724729537964,
+                  2.996633768081665,
+                  2.996633768081665,
+                  2.996633768081665,
+                  2.996633768081665,
+                  -0.8746654391288757,
+                  -0.8684090375900269,
+                  0.8700949230944335
+                ],
+                [
+                  -1.6018792390823364,
+                  -0.7188225388526917,
+                  -2.874404191970825,
+                  -0.7188225388526917,
+                  -1.2690883874893188,
+                  -0.8429996967315674,
+                  -0.8429996967315674,
+                  -2.0793445110321045,
+                  -2.0793445110321045,
+                  -1.632231593132019,
+                  -1.306698203086853,
+                  -0.4250262975692749,
+                  -0.44357821345329285,
+                  -0.44357821345329285,
+                  -0.44357821345329285,
+                  -0.44357821345329285,
+                  8.288454055786133,
+                  8.319650650024414,
+                  5.839236505009755
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "intentDomains": {},
+    "extraSentences": [
+      [
+        "en",
+        "show me my grades"
+      ],
+      [
+        "en",
+        "what are my marks"
+      ],
+      [
+        "en",
+        "did I pass?"
+      ],
+      [
+        "en",
+        "show my attendance"
+      ],
+      [
+        "en",
+        "what is my attendance"
+      ],
+      [
+        "en",
+        "how many classes did I miss"
+      ],
+      [
+        "en",
+        "hello"
+      ],
+      [
+        "en",
+        "hi"
+      ]
+    ]
+  },
+  "ner": {
+    "settings": {
+      "tag": "ner",
+      "entityPreffix": "%",
+      "entitySuffix": "%"
+    },
+    "rules": {}
+  },
+  "nlgManager": {
+    "settings": {
+      "tag": "nlg-manager"
+    },
+    "responses": {
+      "en": {
+        "get.grades": [
+          {
+            "answer": "Fetching your grades..."
+          }
+        ],
+        "get.attendance": [
+          {
+            "answer": "Looking up your attendance..."
+          }
+        ],
+        "greetings.hello": [
+          {
+            "answer": "Hello! How can I help you?"
+          }
+        ],
+        "None": [
+          {
+            "answer": "Sorry, I don't understand. You can ask me about your grades or attendance."
+          }
+        ]
+      }
+    }
+  },
+  "actionManager": {
+    "settings": {
+      "tag": "action-manager"
+    },
+    "actions": {}
+  },
+  "slotManager": {}
+}
