@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "cloudinary": "^2.8.0",
     "cors": "^2.8.5",
     "csv-parser": "^3.2.0",
     "dotenv": "^17.2.3",
@@ -21,6 +20,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.19.2",
     "multer": "^2.0.2",
+    "cloudinary": "^1.41.3",
     "multer-storage-cloudinary": "^4.0.0",
     "node-nlp": "^5.0.0-alpha.5",
     "nodemon": "^3.1.10",
